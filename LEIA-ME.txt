@@ -1,0 +1,28 @@
+PROFILE LOCK — v1.0.0 | Chrome 120 ou superior
+
+INSTALAÇÃO
+1. Extraia o ZIP para uma pasta permanente no computador.
+2. Abra o perfil do Chrome que deseja proteger.
+3. Digite chrome://extensions/ na barra de endereços.
+4. Ative o Modo do desenvolvedor.
+5. Clique em Carregar sem compactação e selecione a pasta onde está manifest.json.
+6. Cadastre uma senha de pelo menos 8 caracteres e confirme.
+7. Encerre completamente o Chrome e abra novamente para testar.
+8. Se quiser, fixe o ícone Profile Lock na barra; clique nele para bloquear manualmente.
+
+COMO FUNCIONA
+- Manifest V3, interface PT-BR, funcionamento local e sem servidor.
+- Regra estática bloqueia novas navegações HTTP/HTTPS enquanto não houver autorização de sessão. O service worker tenta redirecionar abas para a tela de bloqueio e restaurá-las depois da autenticação.
+- Senha não é armazenada em texto puro: PBKDF2-SHA256, 600.000 iterações, salt aleatório de 128 bits. Após cinco erros, espera crescente de 30 segundos até cinco minutos.
+- A autorização fica em regra de sessão e não deve sobreviver ao encerramento completo do navegador. Se o Chrome continuar em segundo plano, fechar apenas uma janela pode não bloquear. Use o ícone ou encerre o navegador por completo.
+- Não há telemetria nem transmissão de senha. As permissões storage, tabs e declarativeNetRequest servem para armazenamento, gerenciamento de abas e bloqueio de navegação.
+
+LIMITAÇÕES IMPORTANTES
+- É uma barreira local de privacidade, não autenticação do sistema operacional. Não impede a abertura da janela do Chrome nem protege os arquivos do perfil, histórico, dados salvos ou páginas internas. Pode haver breve exibição de abas durante o carregamento. Não impede acesso por outros perfis, modo convidado, modo anônimo, outros navegadores, desativação ou remoção da extensão. Não use como proteção exclusiva de dados sensíveis.
+- As páginas de administração chrome://extensions, chrome://settings e chrome://policy permanecem acessíveis de propósito. Se esquecer a senha, remova e reinstale a extensão (apaga a configuração). Não há recuperação por e-mail.
+- O bloqueio redireciona abas abertas; formulários não salvos e estados de páginas podem ser perdidos. Teste primeiro num perfil separado.
+- Para segurança real, use uma conta do Windows separada, protegida por senha, bloqueio da sessão e criptografia de disco.
+
+VALIDAÇÃO
+Sintaxe JavaScript e testes automatizados com APIs Chrome simuladas: node --experimental-default-type=module tests/auth.test.mjs (Node 22+).
+O teste em Chromium real não foi concluído: o ambiente de criação possui políticas que proíbem instalação de extensões. Teste manual no seu Chrome antes de confiar no funcionamento.

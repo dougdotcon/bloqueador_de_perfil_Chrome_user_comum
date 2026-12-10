@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Profile Lock — Bloqueio por senha",
+  "version": "1.0.0",
+  "description": "Solicita uma senha local para liberar a navegação neste perfil do Chrome.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "tabs", "declarativeNetRequest"],
+  "background": {"service_worker": "background.js", "type": "module"},
+  "action": {"default_title": "Bloquear perfil", "default_icon": "icons/32.png"},
+  "icons": {"16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png"},
+  "declarative_net_request": {"rule_resources": [{"id": "locked_by_default", "enabled": true, "path": "rules.json"}]},
+  "incognito": "not_allowed"
+}
